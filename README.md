@@ -1,6 +1,6 @@
 # Risk-Aware Execution Budget Pacing for Active Gaussian Object Reconstruction
 
-Course paper and experiment code by Yan Liu, Beijing University of Posts and Telecommunications. The study uses an ObjSplat-derived reconstruction loop to evaluate a causal motion-time admission gate. The upstream planner retains responsibility for view selection and route order.
+The study uses an ObjSplat-derived reconstruction loop to evaluate a causal motion-time admission gate. The upstream planner retains responsibility for view selection and route order.
 
 ## Contents
 
