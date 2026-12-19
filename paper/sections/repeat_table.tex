@@ -1,0 +1,37 @@
+\begin{table*}[t]
+\centering\small
+\caption{Three serial timing repeats per condition. Motion and depth are mean $\pm$ sample standard deviation. Over counts runs with any motion-cap overrun. Coverage is the fraction of target depth pixels with a valid prediction.}
+\label{tab:repeats}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+Object & Gate & Cap (s) & Motion (s) & Over & Views & RMSE (mm) & Cov. \\
+\midrule
+Bunny & Fixed q75 & 30 & 25.2 $\pm$ 0.6 & 0/3 & 8.0 & 30.93 $\pm$ 0.00 & 0.625 \\
+Bunny & Previous residual & 30 & 28.7 $\pm$ 0.6 & 0/3 & 9.3 & 28.80 $\pm$ 0.84 & 0.670 \\
+Bunny & Risk-aware & 30 & 26.8 $\pm$ 0.5 & 0/3 & 9.0 & 29.27 $\pm$ 0.06 & 0.662 \\
+\addlinespace[2pt]
+Bunny & Fixed q75 & 35 & 29.1 $\pm$ 1.6 & 0/3 & 9.3 & 28.85 $\pm$ 0.71 & 0.668 \\
+Bunny & Previous residual & 35 & 33.7 $\pm$ 1.1 & 0/3 & 11.0 & 27.01 $\pm$ 0.00 & 0.691 \\
+Bunny & Risk-aware & 35 & 32.0 $\pm$ 1.2 & 0/3 & 10.3 & 27.62 $\pm$ 0.55 & 0.685 \\
+\addlinespace[2pt]
+Bunny & Fixed q75 & 40 & 35.3 $\pm$ 0.7 & 0/3 & 11.0 & 27.00 $\pm$ 0.00 & 0.691 \\
+Bunny & Previous residual & 40 & 37.9 $\pm$ 0.4 & 0/3 & 12.0 & 25.93 $\pm$ 0.00 & 0.709 \\
+Bunny & Risk-aware & 40 & 37.0 $\pm$ 0.9 & 0/3 & 12.0 & 25.92 $\pm$ 0.02 & 0.709 \\
+\addlinespace[2pt]
+\midrule
+Dragon & Fixed q75 & 85 & 79.9 $\pm$ 0.6 & 0/3 & 17.7 & 6.98 $\pm$ 0.04 & 0.948 \\
+Dragon & Previous residual & 85 & 82.2 $\pm$ 0.8 & 0/3 & 19.0 & 6.99 $\pm$ 0.04 & 0.946 \\
+Dragon & Risk-aware & 85 & 82.6 $\pm$ 1.1 & 0/3 & 18.7 & 7.02 $\pm$ 0.04 & 0.947 \\
+\addlinespace[2pt]
+Dragon & Fixed q75 & 100 & 94.1 $\pm$ 1.4 & 0/3 & 22.3 & 6.97 $\pm$ 0.02 & 0.948 \\
+Dragon & Previous residual & 100 & 98.0 $\pm$ 0.7 & 0/3 & 23.3 & 6.99 $\pm$ 0.03 & 0.950 \\
+Dragon & Risk-aware & 100 & 98.2 $\pm$ 1.6 & 0/3 & 23.3 & 6.98 $\pm$ 0.03 & 0.948 \\
+\addlinespace[2pt]
+Dragon & Fixed q75 & 115 & 109.8 $\pm$ 0.8 & 0/3 & 26.7 & 6.92 $\pm$ 0.05 & 0.952 \\
+Dragon & Previous residual & 115 & 113.3 $\pm$ 0.3 & 0/3 & 28.3 & 6.90 $\pm$ 0.02 & 0.953 \\
+Dragon & Risk-aware & 115 & 113.0 $\pm$ 1.0 & 0/3 & 27.7 & 6.93 $\pm$ 0.01 & 0.951 \\
+\addlinespace[2pt]
+\bottomrule
+\end{tabular}
+\end{table*}

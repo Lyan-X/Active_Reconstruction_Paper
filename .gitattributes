@@ -1,0 +1,7 @@
+* text=auto
+*.pdf binary
+*.pfb binary
+*.png binary
+*.svg -whitespace
+*.bst -whitespace
+paper/licenses/* -whitespace

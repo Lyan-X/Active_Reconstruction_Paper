@@ -1,0 +1,58 @@
+\section{Results}
+\subsection{Historical prediction and risk-weight sweep}
+Table~\ref{tab:replay} compares forecasts on held-out complete routes and their nested prefix replays. The previous-residual point forecast has the smallest mean absolute error. Adding the risk margin increases upper coverage and reduces replay overruns relative to the point forecast. The fixed reserve has fewer overruns than the risk-aware gate. These observations reuse four routes and do not support an independent-trial significance test.
+
+Figure~\ref{fig:sweep} varies the risk weight on the same routes. At $\lambda=0,1,2$, the number of overruns is 10, 4 and 2 out of 164 nested cases, respectively. Mean utilization decreases from 94.14\% to 92.10\% and 89.71\%. Relative to $\lambda=0$, stopping changes in 30 cases at $\lambda=1$ and 61 at $\lambda=2$. These are retrospective prefixes of recorded routes, with no new map quality measurements. The sweep describes the trade-off on these traces and does not select a new online weight.
+
+\input{sections/replay_table}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.75\textwidth]{figures/risk_sweep.pdf}
+\caption{Risk-weight sweep on four historical routes. The 164 nested caps per weight reuse the same recorded actions. Changed stops are relative to the zero-weight gate.}
+\label{fig:sweep}
+\end{figure*}
+
+\subsection{Repeated online execution}
+Table~\ref{tab:repeats} reports the 54 new runs. Figure~\ref{fig:repeats} shows motion time, active views and depth error across caps. The dashed line is the motion cap. Error bars are sample standard deviations over three runs, not confidence intervals. Each map is evaluated on the same eight views for its object. Depth errors must be read with target coverage, since the common valid pixels can change with the map.
+
+Across 18 runs per gate, the fixed, previous-residual and risk-aware gates exceeded the motion cap in 0, 0 and 0 runs, respectively. On the risk-aware trajectories, the margin changed the admission decision relative to the point forecast on the same observed state at 5 of 321 gates, in 5 of 18 runs. All changed gates were terminal rejections. This local counterfactual does not reconstruct the alternative future trajectory. Mean budget utilization was 89.81\%, 96.64\% and 94.46\% for fixed, previous and risk-aware gates. Risk-aware had the lowest mean depth RMSE in 1 of six object--cap conditions. These descriptive comparisons do not establish a general quality advantage.
+
+For the 303 executed actions on risk-aware trajectories, the measured duration was at most the point forecast in 281 cases and at most the margin forecast in 294. Bunny contributed 94 of 94 covered actions for both forecasts. Dragon contributed 187 of 209 for the point forecast and 200 of 209 with the margin. The mean absolute error increased from 0.887 to 2.243~s when using the upper forecast as a point prediction. Coverage is conditional on execution and excludes rejected actions. The five changed decisions occurred with remaining budgets of 3.54--3.99~s, point forecasts of 3.51~s and margin forecasts of 4.00--4.49~s. The duration and map quality of the rejected actions remain unobserved.
+
+\begin{table}[t]
+\centering\small
+\caption{Terminal decisions changed by the margin. Times are in seconds. The point-only gate would admit each action on the observed state.}
+\label{tab:stops}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Object & Cap & Repeat & Left & Upper \\
+\midrule
+Bunny & 30 & 3 & 3.716 & 4.492 \\
+Bunny & 35 & 2 & 3.990 & 4.268 \\
+Bunny & 40 & 2 & 3.615 & 4.192 \\
+Dragon & 85 & 1 & 3.537 & 4.468 \\
+Dragon & 100 & 1 & 3.715 & 3.999 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Figure~\ref{fig:scene} shows post-run Isaac Sim scene overviews restored from a recorded joint configuration and the measured camera paths in object coordinates. The overviews are diagnostic renders of the recorded poses, with no motion between poses implied by the restoration. Figure~\ref{fig:heldout} compares the first frozen held-out view for the first repeat at the middle cap. The crop is shared across methods for each object. These images illustrate individual maps and do not replace the eight-view metrics.
+
+\input{sections/repeat_table}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.96\textwidth]{figures/repeats.pdf}
+\caption{Repeated online runs by object and motion cap. Lines connect condition means. Error bars show sample standard deviations across three serial timing repeats. The dashed diagonal marks the cap.}
+\label{fig:repeats}
+\end{figure*}
+\begin{figure*}[tp]
+\centering
+\includegraphics[width=.72\textwidth]{figures/scene_paths.pdf}
+\caption{Post-run Isaac Sim overviews at recorded robot poses and measured camera paths for the middle-cap risk-aware runs. Dots mark observation nodes. The camera coordinates are object-relative.}
+\label{fig:scene}
+\vspace{0.6em}
+
+\includegraphics[width=.72\textwidth]{figures/heldout.pdf}
+\caption{First frozen held-out target and terminal Gaussian renders for the first repeat at the middle cap. The same target view and crop are used across gates for each object.}
+\label{fig:heldout}
+\end{figure*}

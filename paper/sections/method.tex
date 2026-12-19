@@ -1,0 +1,27 @@
+\section{Execution-Aware Admission}
+\subsection{Motion budget and point forecast}
+Let $B$ be the motion-wall-time cap, $S_i=\sum_{j<i}w_j$ the measured time spent before action $i$, and $w_i$ the controller wall interval for motion, settling and correction. The budget excludes image capture, mapping and planning. Let $n_i$ be nominal synchronized quintic duration, including 72 settling ticks at 120 Hz. The implementation reconstructs the duration from joint and turntable displacement limits and the minimum command duration. Let $d_i$ be measured simulation duration and $r_i=\max(0,d_i-n_i)$ the extra simulation time. A scale $s$ maps simulation duration to wall time.
+
+Historical calibration sets $s$ to the median of $w_i/d_i$ and the fixed reserve $q$ to the nearest-rank 75th percentile of $r_i$. The fixed gate predicts $s(n_i+q)$. The previous-residual gate initializes with $q$ and then uses the last completed residual $r_{i-1}$. Both use a nominal duration computed from the measured start and the approved route target before dispatch. The controller can adjust the live target, so the predicted and actual nominal durations may differ.
+
+\subsection{Risk margin and stopping}
+The risk-aware gate uses the previous-residual point forecast $\mu_i=s(n_i+r_{i-1})$ and an error margin. Its forecast is
+\begin{equation}
+  \hat w_i=\mu_i+\lambda\sqrt{v_i}.
+  \label{eq:forecast}
+\end{equation}
+After action $i$ completes, the squared-error estimate is updated as
+\begin{equation}
+ v_{i+1}=(1-\alpha)v_i+\alpha(w_i-\tilde\mu_i)^2,
+ \label{eq:variance}
+\end{equation}
+where $\tilde\mu_i=s(n_i^{\rm actual}+r_{i-1})$ uses the realized command endpoints for the nominal duration. We fix $\alpha=0.25$ and $\lambda=1$ before the new runs. The initial $v$ is the historical mean squared error of the previous-residual point forecast. The previous residual starts at $q$ for each run and continues across route boundaries. The margin is a heuristic scale, without calibrated confidence coverage.
+
+At a completed-action boundary, admit the next approved route target when $\hat w_i\le B-S_i$. The existing live reachability and safety checks still apply before execution. On rejection, save the current map and report a budget-prefix stop. On completion, debit the measured $w_i$ and update the predictor using only observed motion feedback. A forecast can underestimate the next motion and exceed $B$ after admission, so this rule provides no hard guarantee. Figure~\ref{fig:gate} shows the loop.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/risk_gate.pdf}
+\caption{Execution-budget admission on a proposed route. The gate checks the next action against remaining motion time. Completed motion feedback updates the predictor.}
+\label{fig:gate}
+\end{figure}

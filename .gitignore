@@ -1,0 +1,27 @@
+# Private simulator records, historical traces and ARIS logs
+local_evidence/
+experiments/evidence/
+*.zip
+
+# Generated files and caches
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.mplconfig/
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/*.brf
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz
+paper/*.toc
+
+# Local credentials and machine configuration
+.env
+.env.*
+*.pem
+*.key
